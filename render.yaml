@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: auto-agent-starter
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python run_chat.py
+    healthCheckPath: /
+    envVars:
+      - key: AUTO_AGENT_HOST
+        value: 0.0.0.0
+      - key: AUTO_AGENT_USE_OPENAI
+        value: "0"
+      - key: OPENAI_MODEL
+        value: gpt-4.1-mini
+      - key: OPENAI_API_KEY
+        sync: false
